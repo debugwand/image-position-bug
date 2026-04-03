@@ -1,6 +1,9 @@
 ---
-
+import { Picture, Image } from 'astro:assets';
+import testImg from '../test.jpg';
 ---
+
+
 
 <html lang="en">
 	<head>
@@ -10,8 +13,40 @@
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro</title>
+		<style>
+			/* strip margins and padding to be sure */
+			* {
+				margin: 0;
+				padding: 0;
+			}
+			h1, h2, figcaption {
+				margin: 10px 0;
+			}
+			img {
+				max-height: 300px;
+			}
+		</style>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>Bug example</h1>
+		<h2>Position attribute set - no effect</h2>
+		<figure>
+			<Image src="/favicon.svg" alt="" layout="constrained" fit="contain" position="left" width="2000" height="700"/>
+			<figcaption>Image component</figcaption>
+		</figure>
+		<figure>
+			<Picture src="/favicon.svg" alt="" layout="constrained" fit="contain" position="left" width="2000" height="700"  />
+			<figcaption>Picture component</figcaption>
+		</figure>
+
+		<h2>Style attribute applied instead of position attribute - works</h2>
+		<figure>
+			<Image src="/favicon.svg" alt="" layout="constrained" fit="contain" style="object-position: left" width="2000" height="700"/>
+			<figcaption>Image component</figcaption>
+		</figure>
+		<figure>
+			<Picture src="/favicon.svg" alt="" layout="constrained" fit="contain" style="object-position: left" width="2000" height="700"  />
+			<figcaption>Picture component</figcaption>
+		</figure>
 	</body>
 </html>
