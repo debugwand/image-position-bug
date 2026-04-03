@@ -1,4 +1,4 @@
-# <Picture> and <Image> position attribute bug example
+# `<Picture>` and `<Image>` position attribute bug example
 
 This is a barebones example of the bug in astro where the position attribute has no effect, though it is described in the docs
 
